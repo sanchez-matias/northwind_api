@@ -64,7 +64,7 @@ export class CategoryController {
   }
 
   deleteMany = async (req: Request, res: Response) => {
-    const [error, deleteDto] = DeleteCategoryDto.create(req.params);
+    const [error, deleteDto] = DeleteCategoryDto.create(req.body);
     if (error) return res.status(400).json({ error });
 
     this.categoryService.deleteCategories(deleteDto!.categoryIds)

@@ -4,7 +4,7 @@ export class DeleteCategoryDto {
   private constructor(public readonly categoryIds: number[]) {}
 
   static create(object: { [key: string]: any }): [string?, DeleteCategoryDto?] {
-    const { suppliersIds: categoryIds } = object;
+    const { categoryIds } = object;
 
     if (!categoryIds) return ["The parameter categoryIds has not been sent"];
 

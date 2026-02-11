@@ -91,16 +91,21 @@ export class CategoryService {
   }
 
   async deleteCategories(categoryIds: number[]) {
-    const deletedColumns = await CategoryModel.destroy({
+    const existingCategories = await CategoryModel.findAll({
       where: { categoryId: { [Op.in]: categoryIds } },
+      attributes: ['categoryId'],
     });
 
-    if (deletedColumns === 0)
-      throw CustomError.notFound(
-        `Category with IDs ${categoryIds.join(", ")} not found`,
-      );
+    const existingIds = existingCategories.map(c => c.categoryId);
+    const missingIds = categoryIds.filter(id => !existingIds.includes(id));
+    const deletedRows = await CategoryModel.destroy({
+      where: { categoryId: { [Op.in]: existingIds } },
+    });
 
-    return { deletedColumns };
+    return { 
+      deletedRows, 
+      missingIds,
+    };
   }
 
 }
