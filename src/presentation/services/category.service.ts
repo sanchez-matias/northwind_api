@@ -19,7 +19,10 @@ export class CategoryService {
         offset: (page - 1) * limit,
       }),
 
-      CategoryModel.count(),
+      CategoryModel.count({
+        where: !query ? {} : { 
+        categoryName: { [Op.like]: `%${query}%` } }
+      }),
 
     ]);
 
