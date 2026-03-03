@@ -1,5 +1,5 @@
 import { Sequelize } from "sequelize-typescript";
-import { SupplierModel } from "../../data";
+import { CategoryModel, SupplierModel } from "../../data";
 
 interface DatabaseOptions {
   database: string,
@@ -17,7 +17,7 @@ export class Database {
       password: options.password,
       host: '127.0.0.1',
       port: options.port,
-      models: [SupplierModel],
+      models: [SupplierModel, CategoryModel],
       logging: false,
       // logging: (sql) => console.log(sql),
     });
